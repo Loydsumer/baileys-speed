@@ -15,9 +15,9 @@ export declare function vid2jpg(videoUrl: string): Promise<string>;
  * Originally written by Techwiz (https://github.com/techwiz37)
  * Modified for customization and improvements
  */
-export declare const extractVideoThumb: (videoPath: string) => Promise<Buffer<ArrayBufferLike>>;
+export declare const extractVideoThumb: (videoPath: string) => Promise<Buffer>;
 export declare const extractImageThumb: (bufferOrFilePath: Readable | Buffer | string, width?: number) => Promise<{
-    buffer: Buffer<ArrayBufferLike>;
+    buffer: Buffer;
     original: {
         width: number;
         height: number;
@@ -25,7 +25,7 @@ export declare const extractImageThumb: (bufferOrFilePath: Readable | Buffer | s
 }>;
 export declare const encodeBase64EncodedStringForUpload: (b64: string) => string;
 export declare const generateProfilePicture: (mediaUpload: WAMediaUpload) => Promise<{
-    img: Buffer<ArrayBufferLike>;
+    img: Buffer;
 }>;
 /** gets the SHA256 of the given media message */
 export declare const mediaMessageSHA256B64: (message: WAMessageContent) => string | null | undefined;
@@ -71,18 +71,18 @@ export declare const prepareStream: (media: WAMediaUpload, mediaType: MediaType,
     mediaKey: undefined;
     encWriteStream: Buffer<ArrayBuffer>;
     fileLength: number;
-    fileSha256: Buffer<ArrayBufferLike>;
+    fileSha256: Buffer;
     fileEncSha256: undefined;
     bodyPath: string | undefined;
     didSaveToTmpPath: boolean;
 }>;
 export declare const encryptedStream: (media: WAMediaUpload, mediaType: MediaType, { logger, saveOriginalFileIfRequired, opts }?: EncryptedStreamOptions) => Promise<{
-    mediaKey: Buffer<ArrayBufferLike>;
+    mediaKey: Buffer;
     encWriteStream: Readable;
     bodyPath: string | undefined;
     mac: Buffer<ArrayBuffer>;
-    fileEncSha256: Buffer<ArrayBufferLike>;
-    fileSha256: Buffer<ArrayBufferLike>;
+    fileEncSha256: Buffer;
+    fileSha256: Buffer;
     fileLength: number;
     didSaveToTmpPath: boolean;
 }>;
@@ -118,3 +118,5 @@ export declare const decryptMediaRetryData: ({ ciphertext, iv }: {
 }, mediaKey: Uint8Array, msgId: string) => Promise<proto.MediaRetryNotification>;
 export declare const getStatusCodeForMediaRetry: (code: number) => any;
 export {};
+
+export declare function convertToOpusBuffer(buffer: Buffer, logger?: ILogger): Promise<Buffer>;
